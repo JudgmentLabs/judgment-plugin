@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "judgment",
   "displayName": "Judgment",
-  "description": "Read Judgment Issues, traces, judges, and test runs from your coding agent. Includes the Judgment MCP server and skills for setup, the MCP, Issues, and judges and tests.",
+  "description": "Read Judgment Issues, traces, judges, and test runs from your coding agent. Includes the Judgment MCP server and skills for the development loop, setup, the MCP, Issues, and judges and tests.",
   "version": "1.2.0",
   "author": {
     "name": "Judgment Labs",

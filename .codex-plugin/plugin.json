@@ -1,7 +1,7 @@
 {
   "name": "judgment",
   "version": "1.2.0",
-  "description": "Read Judgment Issues, traces, judges, and test runs from Codex. Includes the Judgment MCP server and skills for setup, the MCP, Issues, and judges and tests.",
+  "description": "Read Judgment Issues, traces, judges, and test runs from Codex. Includes the Judgment MCP server and skills for the development loop, setup, the MCP, Issues, and judges and tests.",
   "author": {
     "name": "Judgment Labs",
     "email": "support@judgmentlabs.ai",

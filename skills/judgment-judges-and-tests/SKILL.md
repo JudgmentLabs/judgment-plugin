@@ -14,7 +14,7 @@ A Judgment test suite is the agent's test file: each case is an input plus check
    - For a bug, a case that reproduces it. It must fail before the fix.
    - For a new tool, a test environment that mocks it, and a case for its failure path.
 3. On a yes, call `get_skill` with `build-test-suite` and follow it.
-4. To measure, say that runs spend Judgment Units, then call `get_skill` with `run-evaluations`. Run with `--candidate before` and `--candidate after`, and compare the two runs.
+4. To measure, say that runs spend Judgment Units, then call `get_skill` with `run-evaluations`. Run with `--candidate before` and `--candidate after`, then compare them with `compare_test_suite_run_to_baseline`.
 
 ## Judges
 
@@ -25,8 +25,8 @@ A Judgment test suite is the agent's test file: each case is an input plus check
 
 ## Docs
 
-- [First test suite](https://docs.judgmentlabs.ai/documentation/tests/first-test-suite)
+- [Create a test suite](https://docs.judgmentlabs.ai/documentation/tests/create-a-test-suite)
 - [Run a test suite](https://docs.judgmentlabs.ai/documentation/tests/run-a-test-suite)
 - [Create a judge](https://docs.judgmentlabs.ai/documentation/judges/create-a-judge)
-- [Labels as indexes](https://docs.judgmentlabs.ai/documentation/agents/labels-as-indexes)
+- [Labels as indexes](https://docs.judgmentlabs.ai/documentation/judgment-agent/labels-as-indexes)
 - [Build a dataset](https://docs.judgmentlabs.ai/documentation/tests/build-a-dataset)

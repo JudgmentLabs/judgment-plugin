@@ -21,7 +21,7 @@ On a yes, follow [Set up the whole loop](https://docs.judgmentlabs.ai/documentat
 
 ## Docs
 
-- [Set up tracing](https://docs.judgmentlabs.ai/documentation/connect/set-up-tracing)
-- [Choose an integration](https://docs.judgmentlabs.ai/documentation/connect/integrations)
-- [Trace health](https://docs.judgmentlabs.ai/documentation/connect/trace-health)
+- [Set up tracing](https://docs.judgmentlabs.ai/documentation/tracing/set-up-tracing)
+- [Choose an integration](https://docs.judgmentlabs.ai/documentation/tracing/integrations)
+- [Trace health](https://docs.judgmentlabs.ai/documentation/tracing/trace-health)
 - [Auth & projects](https://docs.judgmentlabs.ai/documentation/reference/authentication-and-projects)
