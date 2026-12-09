@@ -7,7 +7,7 @@
     "email": "support@judgmentlabs.ai",
     "url": "https://judgmentlabs.ai"
   },
-  "homepage": "https://docs.judgmentlabs.ai/documentation/connect/connect-your-coding-agent",
+  "homepage": "https://docs.judgmentlabs.ai/documentation/start/connect-your-coding-agent",
   "repository": "https://github.com/JudgmentLabs/judgment-plugin",
   "license": "Apache-2.0",
   "keywords": [

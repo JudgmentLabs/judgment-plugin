@@ -20,7 +20,7 @@ and Codex. One repo installs:
    | `judgment-judges-and-tests` | Cover an agent change with cases and test environments, create judges, and run test suites. |
 
 Full tool list: [MCP tools](https://docs.judgmentlabs.ai/documentation/reference/mcp-tools).
-Connect and auth: [Connect your coding agent](https://docs.judgmentlabs.ai/documentation/connect/connect-your-coding-agent).
+Connect and auth: [Connect your coding agent](https://docs.judgmentlabs.ai/documentation/start/connect-your-coding-agent).
 
 ## Install
 

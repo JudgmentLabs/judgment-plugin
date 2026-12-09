@@ -9,8 +9,11 @@
     "email": "support@judgmentlabs.ai",
     "url": "https://judgmentlabs.ai"
   },
-  "homepage": "https://docs.judgmentlabs.ai/documentation/connect/connect-your-coding-agent",
+  "homepage": "https://docs.judgmentlabs.ai/documentation/start/connect-your-coding-agent",
   "privacyPolicyUrl": "https://app.judgmentlabs.ai/privacy",
+  "termsOfServiceUrl": "https://www.judgmentlabs.ai/terms",
+  "supportUrl": "https://docs.judgmentlabs.ai/documentation/start/get-help",
+  "documentationUrl": "https://docs.judgmentlabs.ai/documentation/reference/mcp-tools",
   "repository": "https://github.com/JudgmentLabs/judgment-plugin",
   "license": "Apache-2.0",
   "keywords": [
