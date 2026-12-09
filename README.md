@@ -8,15 +8,16 @@ and Codex. One repo installs:
    queries go through `discover_schema` and `sql_query`. The same server can
    read current docs with `search_docs` and `read_doc_page`, and server
    procedures with `get_skill`.
-2. **Skills** under `skills/`. Each skill is a `SKILL.md` that points at the
-   docs:
+2. **Skills** under `skills/`. They come up while you develop an agent, propose
+   a Judgment step in one line, and act only when you say yes:
 
    | Skill | When to use it |
    | --- | --- |
-   | `judgment-setup` | Integrate Judgment, add tracing, and check first traces and trace health. |
+   | `judgment-development-loop` | While you change an AI agent, propose the matching Judgment step: a case for a bug, a test environment for a new tool, a suite run before and after a prompt or model change. |
+   | `judgment-setup` | Offer setup in an agent repo without Judgment, add tracing, and check first traces and trace health. |
    | `judgment-mcp` | Query traces and other live project data from the editor. |
-   | `judgment-issues` | Work an open Issue, a Fix with handoff, or a failure cited in traces. |
-   | `judgment-judges-and-tests` | Create judges, use labels as indexes, build datasets, and run test suites. |
+   | `judgment-issues` | Check open Issues before agent work, and work an Issue or a Fix with handoff. |
+   | `judgment-judges-and-tests` | Cover an agent change with cases and test environments, create judges, and run test suites. |
 
 Full tool list: [MCP tools](https://docs.judgmentlabs.ai/documentation/reference/mcp-tools).
 Connect and auth: [Connect your coding agent](https://docs.judgmentlabs.ai/documentation/connect/connect-your-coding-agent).
@@ -187,8 +188,9 @@ judgment-plugin/
 ├── .agents/plugins/             # Codex marketplace manifest
 ├── .mcp.json                    # Judgment MCP (prod URL), for every client
 ├── assets/                      # logo and composer icon
-└── skills/                      # judgment-setup, judgment-mcp,
-                                 # judgment-issues, judgment-judges-and-tests
+└── skills/                      # judgment-development-loop, judgment-setup,
+                                 # judgment-mcp, judgment-issues,
+                                 # judgment-judges-and-tests
 ```
 
 All three clients load `.mcp.json`, which points at
@@ -202,7 +204,7 @@ Each client invokes a skill with its own prefix:
 | Codex | `$judgment-setup` |
 | Cursor | `/judgment-setup` |
 
-The other three skills follow the same pattern. Claude Code namespaces MCP
+The other skills follow the same pattern. Claude Code namespaces MCP
 tools as `mcp__plugin_judgment_judgment__<tool>` (for example
 `mcp__plugin_judgment_judgment__list_issues`). Use the full name in permission
 rules or subagent tool lists.
