@@ -56,6 +56,17 @@ In agent chat, run:
 Install `judgment` from **Customize**, then **Sign in** on the `judgment` MCP
 server.
 
+#### MCP server only
+
+To add only the MCP server, without the skills, paste this link into your
+browser's address bar. Cursor opens and asks you to confirm the install.
+
+```text
+cursor://anysphere.cursor-deeplink/mcp/install?name=judgment&config=eyJ1cmwiOiJodHRwczovL21jcC5qdWRnbWVudGxhYnMuYWkifQ%3D%3D
+```
+
+Then **Sign in** on the `judgment` MCP server.
+
 #### Local checkout
 
 Copy this repo to `~/.cursor/plugins/local/judgment`, then run **Developer:
