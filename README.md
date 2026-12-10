@@ -49,7 +49,7 @@ and Codex. One repo installs:
   loop can work on a branch and open a draft pull request for you to review.
 
 The plugin has no hooks and runs no program of its own.
-`scripts/sync-procedures.sh` is a maintainer tool that no skill runs.
+The bundled procedures are copied from Judgment's own sources by a maintainer tool that lives outside this repo.
 
 Full tool list: [MCP tools](https://docs.judgmentlabs.ai/documentation/reference/mcp-tools).
 Connect and auth: [Connect your coding agent](https://docs.judgmentlabs.ai/documentation/start/connect-your-coding-agent).
@@ -141,74 +141,13 @@ discovery tools.
 
 ### API key when OAuth is unavailable
 
-Use a personal API key from **Settings** > **Personal API Keys**. MCP doesn't
-accept ingest API keys. Copy the organization ID, then export both values:
+Some clients can't sign in through a browser. For those, see
+[Use an API key](https://docs.judgmentlabs.ai/documentation/start/connect-your-coding-agent#use-an-api-key-only-when-oauth-is-unavailable).
+The plugin itself connects only with OAuth.
 
-```bash
-export JUDGMENT_API_KEY="<your-personal-api-key>"
-export JUDGMENT_ORG_ID="<your-organization-id>"
-```
-
-The key has the same permissions as your role. A Viewer key can read. Writes
-need Developer. The client sends `Authorization: Bearer <key>` and pins the
-connection to one organization with `X-Organization-Id`.
-
-#### Cursor
-
-Add this to `~/.cursor/mcp.json` (every workspace) or `.cursor/mcp.json` (one
-project):
-
-```json
-{
-  "mcpServers": {
-    "judgment": {
-      "url": "https://mcp.judgmentlabs.ai",
-      "headers": {
-        "Authorization": "Bearer ${env:JUDGMENT_API_KEY}",
-        "X-Organization-Id": "${env:JUDGMENT_ORG_ID}"
-      }
-    }
-  }
-}
-```
-
-#### Claude Code
-
-Run:
-
-```bash
-claude mcp add --transport http judgment https://mcp.judgmentlabs.ai \
-  --header "Authorization: Bearer $JUDGMENT_API_KEY" \
-  --header "X-Organization-Id: $JUDGMENT_ORG_ID"
-```
-
-#### Codex
-
-Add this to `~/.codex/config.toml`:
-
-```toml
-[mcp_servers.judgment]
-url = "https://mcp.judgmentlabs.ai"
-bearer_token_env_var = "JUDGMENT_API_KEY"
-env_http_headers = { "X-Organization-Id" = "JUDGMENT_ORG_ID" }
-```
-
-#### Pin one project
-
-To pin one project as well, add an `X-Project-Id` header with the project ID.
-It requires `X-Organization-Id`. A project-bound connection hides
-organization-level tools such as `list_projects`.
-
-Reload the client after changing MCP config. A `401` with an API key usually
-means `JUDGMENT_API_KEY` is missing from the environment the client runs in.
-
-Confirm the connection by asking the agent to call `list_organizations`, then
-`list_projects`, and to return the IDs without making changes.
-
-SDK tracing still needs its own organization ingest key (`JUDGMENT_API_KEY`
-starting with `jli_`) and `JUDGMENT_ORG_ID`. OAuth for MCP doesn't replace
-those SDK credentials. See
-[Set up tracing](https://docs.judgmentlabs.ai/documentation/connect/set-up-tracing).
+SDK tracing needs its own organization ingest key, which OAuth for MCP doesn't
+replace. See
+[Set up tracing](https://docs.judgmentlabs.ai/documentation/tracing/set-up-tracing).
 
 ## What's inside
 
