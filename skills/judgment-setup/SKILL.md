@@ -9,7 +9,7 @@ description: Use when working in a repo that builds an AI agent (model calls, to
 
 If the repo builds an AI agent and has no `.judgment/judgment.json`, offer once, in one line: "Want me to set up Judgment here? It traces the agent and builds a first test suite." Don't offer again after a no.
 
-On a yes, follow [Set up the whole loop](https://docs.judgmentlabs.ai/documentation/start/full-setup.md). It covers tracing, judges, Issues, a first test suite and one round of improvement, and asks the user at each decision.
+On a yes, follow `full-setup.md` in this skill's folder. It covers tracing, judges, Issues, a first test suite and one round of improvement, and asks the user at each decision.
 
 ## Set up tracing only
 
