@@ -31,7 +31,7 @@ Ask the user at steps 1 and 5, and at step 2 if the plan says they approve each 
 
 You need what [Test and Eval](test-and-eval.md) leaves behind: a `.judgment/` folder with a run file, and a published `Baseline` suite that `judgeval test run` runs. If either is missing, tell the user and follow that page first. If `.judgment/judgment.json` names another suite, use it wherever this page says `Baseline`.
 
-Run `git status`. If files outside `.judgment/` have uncommitted changes, stop and ask the user to commit or stash them: step 2 undoes a dropped change with `git restore`.
+Run `git status`. If any file other than `.judgment/climb.md` has uncommitted changes, stop and ask the user to commit or stash them: step 2 undoes a dropped change with `git restore`, which would throw away their edits too.
 
 If `.judgment/climb.md` already records a finished round, under a `Final` heading, go to [Later runs](#later-runs). If it holds a plan and a baseline measurement, go to step 2.
 
@@ -39,7 +39,7 @@ Otherwise, ask the user these in one message. Give your proposed answer to each,
 
 1. **What may you change?** Propose a list, such as the system prompt and the tool descriptions. Ask about the model, the tool code and the rest of the harness.
 2. **What is the target?** Propose a pass rate, such as 85% of cases, and how many times to run the suite for each measurement. Three is the default.
-3. **What is the budget?** Propose a number of changes to try, such as 10. Say how many test runs that means: the changes times the runs for each measurement, plus three more measurements for the two baselines and the final `Holdout`. Say that each run spends Judgment Units on its judge evaluations.
+3. **What is the budget?** Propose a number of changes to try, such as 10. Say how many test runs that means: the changes times the runs for each measurement, plus three more measurements for the two baselines and the final `Holdout`. If a `Known failures` suite exists, each measurement runs it too, so count those runs. Say that each run spends Judgment Units on its judge evaluations.
 4. **How closely do you want to follow the changes?** Offer two ways: you approve each change before it is kept, or the coding agent keeps what passes and you review the commits at the end.
 
 Write the answers to `.judgment/climb.md` under a `Plan` heading. The rest of this page calls them the plan.
@@ -164,14 +164,14 @@ A later run starts here, when `.judgment/climb.md` already records a finished ro
 
 On a run nobody is watching, never wait for an answer. Where a step says to ask whether to keep a change, commit it to the branch: the draft pull request is the review. Where a step says to stop and ask, stop and put the question in the report.
 
-1. **Read the plan and the log.** Show the user the plan and ask whether it still holds. On a run nobody is watching, use it as it is. If a pull request from an earlier run is still open, say so in the report and stop.
+1. **Read the plan and the log.** Show the user the plan and ask whether it still holds. On a run nobody is watching, use it as it is. If a pull request from an earlier run is still open, say so in the report and stop. If one has merged, move the cases its report listed from `Known failures` to `Baseline`, and publish both.
 2. **Look for new failures.** Call `list_issues`, and find the Issues that aren't Closed or Archived and that `.judgment/climb.md` doesn't mention.
    - If someone is there, offer those Issues as things to improve, with the cases you would add for each, as in [step 3 of Test and Eval](test-and-eval.md#3-propose-ten-test-cases).
    - If nobody is watching, take only the Issues about behavior that a `Baseline` case already checks. List the others in your report for the user to decide.
    - If you took no Issue and the last measurement in `.judgment/climb.md` meets the target, report that and stop without running anything.
-3. **Add the cases.** Work on a new branch. For each Issue you took, add cases as [step 4 of Test and Eval](test-and-eval.md#4-build-the-suite) describes, and an environment if it needs a new situation. Add them to `Known failures` if that suite exists, so CI stays green until the fix merges, and otherwise to `Baseline`. Add one `Holdout` case for every two. Publish, and note each new case in `.judgment/climb.md` with its Issue.
-4. **Measure and climb.** Measure both suites as in [step 1](#1-agree-the-plan-and-measure-the-baseline), then climb as in [Climb](#climb), from its step 2 to its step 4. If `Known failures` exists, run it with `--suite "Known failures"` in each measurement and count its cases with `Baseline`'s. If someone is there, show them the new measurement and the cases you added before you change anything.
-5. **Move what now passes.** Move each `Known failures` case that passed in every run of the final measurement to `Baseline`, and publish both.
+3. **Add the cases.** Work on a new branch. For each Issue you took, add cases as [step 4 of Test and Eval](test-and-eval.md#4-build-the-suite) describes, and an environment if it needs a new situation. Add them to `Known failures`, and create that suite if it doesn't exist. `judgment.json` doesn't list it, so CI stays green until the fix merges. Add one `Holdout` case for every two. Publish, and note each new case in `.judgment/climb.md` with its Issue.
+4. **Measure and climb.** Measure both suites as in [step 1](#1-agree-the-plan-and-measure-the-baseline), then climb as in [Climb](#climb), from its step 2 to its step 4. Run `Known failures` too, with `--suite "Known failures"`, in each measurement. Count its cases with `Baseline`'s, and its runs against the plan's budget. If someone is there, show them the new measurement and the cases you added before you change anything.
+5. **List what now passes.** In the report, list each `Known failures` case that passed in every run of the final measurement. Leave it in `Known failures` for now: CI runs the published `Baseline`, so moving it before the fix merges would fail other pull requests. The next run moves it once the pull request has merged.
 6. **Hand it over.** On a run nobody is watching, push the branch and open a draft pull request. Its description is the report from [step 4](#4-check-the-holdout-and-report), followed by each case you added as one line: the request, the test environment, the expected outcome and the Issue. Never merge it, and never change the plan, a judge or an existing case.
 
 ## If something goes wrong

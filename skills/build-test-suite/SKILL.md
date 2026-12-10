@@ -26,7 +26,7 @@ The examples below use a booking agent with three tools: `get_booking`, `cancel_
 
 A test environment is the world a case runs in: seed data and canned tool results, stored in Judgment as an immutable `name@version`. It is data only. Never put code or credentials in one.
 
-Test environments are enabled per organization. If `create_test_environment` is not among your tools, or it answers that it isn't enabled for the organization, say so and build the suite without them.
+Test environments are enabled per organization. If `create_test_environment` is not among your tools, or it answers that it isn't enabled for the organization, say so and build the suite without them. Without them every tool runs for real, so leave out any case that needs a tool the user said a test must never call, such as one that sends a message or charges a card, and tell the user which cases you left out.
 
 A definition has two optional parts:
 

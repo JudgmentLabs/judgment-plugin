@@ -146,7 +146,7 @@ npx judgeval test env push
 ```
 
    [Run cases in a test environment](https://docs.judgmentlabs.ai/documentation/tests/run-cases-in-a-test-environment) shows how `run` loads an environment's data and how a tool gets its canned result.
-3. **Cases.** Create the `Baseline` suite, add one case, and publish it. Then go to step 5 and run it once, to check that the run function works, before you add the rest.
+3. **Cases.** Create the `Baseline` suite, add one case, and publish it. Then go to step 5 and run it once, to check that the run function works, before you add the rest. Then add the rest of the approved cases, publish, and run step 5 again.
 
 ### 5. Run the suite
 

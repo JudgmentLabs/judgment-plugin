@@ -99,7 +99,7 @@ from booking_agent import agent, store
 
 def run(case, environment):
     # environment is None for a case that names no test environment.
-    seed = environment["seed"] if environment else store.DEFAULT_SEED
+    seed = (environment or {}).get("seed", store.DEFAULT_SEED)
     with store.temporary(seed):  # a store that only this case uses
         return agent.reply(case["input"]["message"])
 ```
