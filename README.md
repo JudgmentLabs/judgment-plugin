@@ -21,7 +21,7 @@ and Codex. One repo installs:
    | `run-evaluations` | Start a test run, and set up or check online judges. |
    | `configure-judge` | Write a rubric, and create, tune or deploy a judge. |
    | `align-judge` | Align a judge with what you mean, from your answers and labels. |
-   | `production-issues` | Run Issue detection and manage saved Issues. |
+   | `production-issues` | Inspect, rank, fix and manage saved Issues. |
 
    The skills carry their full instructions in this repo. They don't fetch
    instructions from a server.
@@ -32,18 +32,24 @@ and Codex. One repo installs:
   <https://mcp.judgmentlabs.ai>. You sign in with OAuth in the browser, and the
   tools act with your role in the organization you choose.
 - **Reads your Judgment data.** Tools read traces, judge labels, Issues,
-  datasets, dashboards, test suites and their runs.
-- **Changes your Judgment data, when you ask.** Tools can create, update and
-  delete judges, datasets, test suites, test environments, dashboards, saved
-  views, scheduled tasks and memory files, and update Issues. Two tools reserve
-  an API key (ingest or personal) and return a one-time code, not the key.
+  datasets, dashboards, test suites and their runs, and your organization's
+  billing usage and invoices.
+- **Changes your Judgment data, when you ask.** Tools can create and update
+  projects, judges, datasets, test suites, test environments, dashboards, saved
+  views, scheduled tasks, mappers, Issues and memory files, and can delete
+  judges, datasets, test suites, saved views, mappers and memory files. They
+  can also tag traces, record your reviews and labels, set alerts and display
+  rules, and mute a health check. Two tools reserve an API key (ingest or
+  personal) and return a one-time code, not the key.
 - **Spends Judgment Units, when you ask.** Test runs, backfills and judges on
   live traffic are billed. The skills tell you before starting one.
 - **Runs `judgeval` in your repo.** The setup and test skills run the `judgeval`
   CLI (`npx judgeval` in TypeScript), edit your agent's code to add tracing, and
-  write `.judgment/` and `.env`. They ask before each change.
+  write `.judgment/` and `.env`. They ask before starting, and the improvement
+  loop can work on a branch and open a draft pull request for you to review.
 
-The plugin has no hooks, scripts or bundled programs.
+The plugin has no hooks and runs no program of its own.
+`scripts/sync-procedures.sh` is a maintainer tool that no skill runs.
 
 Full tool list: [MCP tools](https://docs.judgmentlabs.ai/documentation/reference/mcp-tools).
 Connect and auth: [Connect your coding agent](https://docs.judgmentlabs.ai/documentation/start/connect-your-coding-agent).

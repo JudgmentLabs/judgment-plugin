@@ -1,10 +1,12 @@
+# Set up the whole loop with your coding agent
+
 
 Your coding agent can take you through every [Get started](https://docs.judgmentlabs.ai/documentation/start/overview) step in one session.
 
 Using a coding agent? Paste this prompt into Claude Code, Codex or Cursor from the root of your repo:
 
 ```text
-Set up Judgment in this repo from start to finish by following full-setup.md
+Set up Judgment in this repo from start to finish by following `full-setup.md` in the judgment-setup skill
 ```
 
 Your coding agent does the work and asks you at each decision. It starts by showing you the five steps, and tells you which one you are on as it goes. You do two things yourself: sign in once in the browser, and say yes when it asks to create a personal API key.
@@ -45,7 +47,7 @@ If the repo already has what a step produces, tell the user, skip that step and 
 
 First check that the agent runs: find the keys its own model provider needs, and check that `.env` or the shell sets them, without printing them. If one is missing, ask the user to add it to `.env` now, so that setup doesn't stop halfway.
 
-Follow steps 1 to 5 of `agent-setup.md`. They connect the Judgment MCP server, create a project and an ingest API key, add tracing, and send sample traces.
+Follow steps 1 to 5 of `agent-setup.md` in the judgment-setup skill's folder. They connect the Judgment MCP server, create a project and an ingest API key, add tracing, and send sample traces.
 
 If that page has you start a new session, the user pastes this page's prompt again, and you carry on from the first step that isn't done.
 
@@ -63,13 +65,13 @@ If there are none, say so plainly: ten sample runs often don't repeat a failure.
 
 ### Step 4 of 5: Test and Eval
 
-Follow `test-and-eval.md`.
+Follow `test-and-eval.md` in the judgment-setup skill's folder.
 
 It starts with a personal API key in `.env` as `JUDGMENT_API_KEY`. The setup page it links to says how: ask the user whether you may create one, then call `create_personal_api_key` and redeem the code with `judgeval keys claim`. Don't ask them to paste a key in the chat.
 
 ### Step 5 of 5: Improve and Ship
 
-Follow `improve-and-ship.md`, steps 1 to 4, for one round.
+Follow `improve-and-ship.md` in the judgment-setup skill's folder, steps 1 to 4, for one round.
 
 When you agree the plan in its step 1, propose a small one: one failure to fix, taken from a failing case in Test and Eval or an Issue from Detect and Search, and a budget of at most three changes, measured with three runs each. If every case passes and there are no Issues, ask the user for one thing the agent should do better, and add cases for it first.
 

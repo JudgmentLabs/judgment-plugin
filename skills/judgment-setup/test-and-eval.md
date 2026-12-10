@@ -1,7 +1,9 @@
+# Test and Eval
+
 
 Trace, the prerequisite, feeds Monitor. The Judgment Loop then runs Monitor, Detect & Search, Test & Eval and Improve & Ship, and starts again after every fix. An experiment enters at Test & Eval. This page covers Test & Eval.
 
-Step 4 of 5. Your agent is [traced](https://docs.judgmentlabs.ai/documentation/start/trace-your-agent) and [monitored](https://docs.judgmentlabs.ai/documentation/start/monitor), so you can see what it does in production. Tests tell you what a change will do before it gets there.
+Step 4 of 5. Your agent is [traced](agent-setup.md) and [monitored](https://docs.judgmentlabs.ai/documentation/start/monitor), so you can see what it does in production. Tests tell you what a change will do before it gets there.
 
 Every change to an agent raises two questions: does this break anything, and is this actually better? On this page you build the first test suite that answers them, and run it with one command.
 
@@ -24,7 +26,7 @@ Your first suite is named `Baseline`. It holds about ten cases for things your a
 
 ## Set up your environment
 
-Running tests needs a personal API key. The ingest API key from [Trace your agent](https://docs.judgmentlabs.ai/documentation/start/trace-your-agent) can only send traces.
+Running tests needs a personal API key. The ingest API key from [Trace your agent](agent-setup.md) can only send traces.
 
 1. Create a [personal API key](https://docs.judgmentlabs.ai/documentation/reference/authentication-and-projects#personal-api-keys) under **Settings > Personal API Keys**. Your role must be Developer or higher.
 2. Add it as `JUDGMENT_API_KEY` to the `.env` file in your agent's root folder, next to the values that are already there:
@@ -46,7 +48,7 @@ Paste this prompt into your coding agent. It sets up the `judgeval test` command
 Using a coding agent? Paste this prompt into Claude Code, Codex or Cursor from the root of your repo:
 
 ```text
-Build this repo's first Judgment test suite by following test-and-eval.md
+Build this repo's first Judgment test suite by following `test-and-eval.md` in the judgment-setup skill
 ```
 
 The steps below are what the prompt has your coding agent do. You can also follow them yourself.
@@ -101,7 +103,7 @@ export async function run(
 }
 ```
 
-The comments in the generated file explain both arguments. [Write the run file](https://docs.judgmentlabs.ai/documentation/tests/set-up-tests-in-your-repo#3-write-the-run-file) has the rules for imports, state and conversations of several turns.
+The comments in the generated file explain both arguments. [Write the run file](set-up-tests-in-your-repo.md#3-write-the-run-file) has the rules for imports, state and conversations of several turns.
 
 ### 3. Propose ten test cases
 
@@ -114,7 +116,7 @@ Read the agent's code: its entry point, its system prompt, its tools, and the da
 
 Follow these rules:
 
-- **Test what the agent should already do.** This suite catches regressions. Leave open problems for [Improve and Ship](https://docs.judgmentlabs.ai/documentation/start/improve-and-ship).
+- **Test what the agent should already do.** This suite catches regressions. Leave open problems for [Improve and Ship](improve-and-ship.md).
 - **Cover each main thing the agent does** at least once, with the kind of request a real user sends.
 - **Make every request self-contained.** Write dates with the year and amounts with the currency, so a judge can check the answer against the data.
 - **Accept every good outcome.** If more than one outcome is a good run, such as succeeding on the first try or after one retry, list both in "A good run".
@@ -183,15 +185,15 @@ Then show the user the result: the counts, each failing case with one line on wh
 | --- | --- |
 | `403` from `judgeval test run` or `judgeval test env push` | `JUDGMENT_API_KEY` holds an ingest API key, or the key's owner has a role below Developer. Use a personal API key. |
 | `Set JUDGMENT_API_KEY and JUDGMENT_ORG_ID` | Finish [Set up your environment](#set-up-your-environment). |
-| `ModuleNotFoundError`, or Node can't load `run.ts` | See [If something goes wrong](https://docs.judgmentlabs.ai/documentation/tests/set-up-tests-in-your-repo#if-something-goes-wrong) in Set up tests in your repo. |
+| `ModuleNotFoundError`, or Node can't load `run.ts` | See [If something goes wrong](set-up-tests-in-your-repo.md#if-something-goes-wrong) in Set up tests in your repo. |
 | A case passes on one run and fails on the next | Its judge is ruling on something its outcomes don't cover. Narrow the judge, or [check the tool calls with a Code judge](https://docs.judgmentlabs.ai/documentation/tests/design-a-test-environment#choose-a-judge-for-each-check). |
 
 ## Go further
 
-- [Run the suite in CI](https://docs.judgmentlabs.ai/documentation/tests/set-up-tests-in-your-repo#7-run-the-suites-in-ci), so a pull request can't break a passing case.
+- [Run the suite in CI](set-up-tests-in-your-repo.md#7-run-the-suites-in-ci), so a pull request can't break a passing case.
 - [Run cases in containers with Harbor](https://docs.judgmentlabs.ai/documentation/tests/run-cases-in-containers-with-harbor), so one case can't affect another.
 - [Design a test environment](https://docs.judgmentlabs.ai/documentation/tests/design-a-test-environment), for cases that need a harder situation.
 
 ## Next step
 
-[Improve and Ship](https://docs.judgmentlabs.ai/documentation/start/improve-and-ship): your coding agent changes one thing at a time and keeps what raises the pass rate. Then CI runs your suite on every pull request, and your judges watch the change in production.
+[Improve and Ship](improve-and-ship.md): your coding agent changes one thing at a time and keeps what raises the pass rate. Then CI runs your suite on every pull request, and your judges watch the change in production.

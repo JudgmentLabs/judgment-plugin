@@ -1,10 +1,12 @@
+# Set up Judgment with your coding agent
 
-This page covers Trace, Monitor, and Detect and Search in [setting up the whole loop](https://docs.judgmentlabs.ai/documentation/start/full-setup): your coding agent traces your agent and shows you what Judgment found. The prompt below runs every step.
+
+This page covers Trace, Monitor, and Detect and Search in [setting up the whole loop](full-setup.md): your coding agent traces your agent and shows you what Judgment found. The prompt below runs every step.
 
 Using a coding agent? Paste this prompt into Claude Code, Codex or Cursor from the root of your repo:
 
 ```text
-Set up Judgment in this repo from start to finish by following full-setup.md
+Set up Judgment in this repo from start to finish by following `full-setup.md` in the judgment-setup skill
 ```
 
 You sign in once in the browser, and you can create your account there. Claude Code and Codex also need one restart to load the Judgment tools, and the agent tells you how. The agent does the rest: it creates a project and an ingest API key, adds tracing to your agent, sends sample traces, and reports the judges and Issues Judgment created from them.
@@ -15,7 +17,7 @@ The rest of this page is the agent's instructions.
 
 Work through these steps in order. Tell the user what you're doing at each step in one line. Never print, log or commit an API key.
 
-If the user's prompt pointed you at this page, follow `full-setup.md` instead: it has the roadmap to show the user, and it sends you back here for its first steps. If another page sent you here, do the steps it asked for, then go back to it.
+If the user's prompt pointed you at this page, follow `full-setup.md` in the judgment-setup skill's folder instead: it has the roadmap to show the user, and it sends you back here for its first steps. If another page sent you here, do the steps it asked for, then go back to it.
 
 ### 1. Connect the Judgment MCP server
 
@@ -42,7 +44,7 @@ In Claude Code and Codex, a server added during a session usually isn't availabl
 Codex runs `codex mcp login` outside its sandbox, so it asks the user to approve the command first. The continue prompt is the setup prompt again. It picks up where this session stopped:
 
 ```text
-Set up Judgment in this repo from start to finish by following full-setup.md
+Set up Judgment in this repo from start to finish by following `full-setup.md` in the judgment-setup skill
 ```
 
 Tell the user what to expect in the browser:
@@ -81,7 +83,7 @@ The ingest key gets its own name so it never collides with a personal API key in
 
 An earlier session may have added part of the tracing. Check what's already there, keep it, and finish only what's missing.
 
-1. Call `read_doc_page` for `/documentation/tracing/set-up-tracing`.
+1. Read `set-up-tracing.md` in this folder.judgmentlabs.ai/documentation/tracing/set-up-tracing.md`.
 2. Find the agent's entry points and its model and tool calls. Install the judgeval SDK for the repo's language.
 3. Initialize the tracer once, with the project name from step 2, and load credentials from `.env`. Pass it to `Tracer.init` as the API key: `api_key=os.environ.get("JUDGMENT_INGEST_KEY")` in Python, `apiKey: process.env.JUDGMENT_INGEST_KEY` in TypeScript. Where `JUDGMENT_INGEST_KEY` isn't set, the SDK falls back to `JUDGMENT_API_KEY`.
 4. Trace the agent's model, tool and agent calls as the tracing page describes. Keep the changes small and leave product behavior as it is.
@@ -116,8 +118,8 @@ Link to pages with `https://app.judgmentlabs.ai/org/<organization_id>/project/<p
 | `start_onboarding_analyses` returns `already_complete` | The project already finished setup. Read its judges and Issues with `list_judges` and `list_issues`. |
 | `get_onboarding_status` shows a `failed` run | Report the run's `error_message`, then [contact support](https://docs.judgmentlabs.ai/documentation/start/get-help). |
 
-To set up a repo by hand instead, follow [Set up tracing](https://docs.judgmentlabs.ai/documentation/tracing/set-up-tracing).
+To set up a repo by hand instead, follow [Set up tracing](set-up-tracing.md).
 
 ## Next step
 
-[Test and Eval](https://docs.judgmentlabs.ai/documentation/start/test-and-eval): build your agent's first test suite and run it.
+[Test and Eval](test-and-eval.md): build your agent's first test suite and run it.

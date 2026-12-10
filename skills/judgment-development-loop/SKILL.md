@@ -42,7 +42,7 @@ Example lines:
 - **Issues and labels:** `list_issues` for the project, then count recent labels in `telemetry.scores` with `sql_query` for the judges that cover the area. Read a cited trace before relying on an Issue.
 - **Cases and test environments:** load the `build-test-suite` skill and follow it. Add the case to the repo's suite, not a new one. A case for a bug must fail on the current code.
 - **Runs and comparisons:** load the `run-evaluations` skill. Run with `--candidate before`, make the change, run with `--candidate after`, then call `compare_test_suite_run_to_baseline` with the before run as `baseline_run_id`. Report the pass rate of each and which cases changed.
-- **CI:** if the repo has no workflow that runs `judgeval test run`, offer to add one, following "Fail a CI job on a failed case" in `run-a-test-suite.md` in the judgment-setup skill's folder.
+- **CI:** if the repo has no workflow that runs `judgeval test run`, offer to add one, following step 7 of `set-up-tests-in-your-repo.md` in the judgment-setup skill's folder.
 - **Watching live traffic:** load `run-evaluations` to turn on a judge for online evaluation, or `production-issues` to run Issue detection.
 
 Report what you did in a line, with a link to it in Judgment, and go back to the user's task.

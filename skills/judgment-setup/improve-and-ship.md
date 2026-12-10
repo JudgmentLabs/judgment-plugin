@@ -1,12 +1,14 @@
+# Improve and Ship
+
 
 Trace, the prerequisite, feeds Monitor. The Judgment Loop then runs Monitor, Detect & Search, Test & Eval and Improve & Ship, and starts again after every fix. An experiment enters at Test & Eval. This page covers Improve & Ship.
 
-Step 5 of 5. You have a [baseline test suite](https://docs.judgmentlabs.ai/documentation/start/test-and-eval); now your coding agent raises its pass rate. It works by hill climbing: change one thing, measure again, and keep the change only if the score went up. Each change it keeps is checked twice: by your tests before it ships, and by your [judges](https://docs.judgmentlabs.ai/documentation/start/monitor) on live traffic after. New [Issues](https://docs.judgmentlabs.ai/documentation/start/detect-and-search) from production become the next cases, and the loop goes around again.
+Step 5 of 5. You have a [baseline test suite](test-and-eval.md); now your coding agent raises its pass rate. It works by hill climbing: change one thing, measure again, and keep the change only if the score went up. Each change it keeps is checked twice: by your tests before it ships, and by your [judges](https://docs.judgmentlabs.ai/documentation/start/monitor) on live traffic after. New [Issues](https://docs.judgmentlabs.ai/documentation/start/detect-and-search) from production become the next cases, and the loop goes around again.
 
 Using a coding agent? Paste this prompt into Claude Code, Codex or Cursor from the root of your repo:
 
 ```text
-Improve this repo's agent with Judgment by following improve-and-ship.md
+Improve this repo's agent with Judgment by following `improve-and-ship.md` in the judgment-setup skill
 ```
 
 | Part | What happens | What you decide |
@@ -27,7 +29,7 @@ Ask the user at steps 1 and 5, and at step 2 if the plan says they approve each 
 
 ### 1. Agree the plan and measure the baseline
 
-You need what [Test and Eval](https://docs.judgmentlabs.ai/documentation/start/test-and-eval) leaves behind: a `.judgment/` folder with a run file, and a published `Baseline` suite that `judgeval test run` runs. If either is missing, tell the user and follow that page first. If `.judgment/judgment.json` names another suite, use it wherever this page says `Baseline`.
+You need what [Test and Eval](test-and-eval.md) leaves behind: a `.judgment/` folder with a run file, and a published `Baseline` suite that `judgeval test run` runs. If either is missing, tell the user and follow that page first. If `.judgment/judgment.json` names another suite, use it wherever this page says `Baseline`.
 
 Run `git status`. If files outside `.judgment/` have uncommitted changes, stop and ask the user to commit or stash them: step 2 undoes a dropped change with `git restore`.
 
@@ -146,12 +148,12 @@ One climb improves the agent once. Ask the user which of these they want, and se
 
 | Option | What it does | How |
 | --- | --- | --- |
-| **Run the suite in CI** | Every pull request runs `Baseline` before it merges, so the pass rate you reached can't slip unnoticed | Step 7 of [Set up tests in your repo](https://docs.judgmentlabs.ai/documentation/tests/set-up-tests-in-your-repo#7-run-the-suites-in-ci). CI fails when any case fails, so first move each case that failed in the last measurement to a suite named `Known failures`, which `judgment.json` doesn't list, and publish both |
-| **Watch production** | Judgment finds new failures in live traffic as Issues, and your judges label live traces | [Set up Issue detection](https://docs.judgmentlabs.ai/documentation/issues/set-up-detection) and [Put a judge on live traffic](https://docs.judgmentlabs.ai/documentation/judges/run-on-live-traffic). Both spend Judgment Units continuously, so tell the user first |
+| **Run the suite in CI** | Every pull request runs `Baseline` before it merges, so the pass rate you reached can't slip unnoticed | Step 7 of [Set up tests in your repo](set-up-tests-in-your-repo.md#7-run-the-suites-in-ci). CI fails when any case fails, so first move each case that failed in the last measurement to a suite named `Known failures`, which `judgment.json` doesn't list, and publish both |
+| **Watch production** | Judgment finds new failures in live traffic as Issues, and your judges label live traces | The `production-issues` skill and the `run-evaluations` skill. Both spend Judgment Units continuously, so tell the user first |
 | **Run this again on a schedule** | A scheduled run of your coding agent turns new Issues into cases and climbs on them | Give the user the prompt below to schedule in their own coding agent |
 
 ```text
-Improve this repo's agent with Judgment by following improve-and-ship.md. Nobody is watching this run.
+Improve this repo's agent with Judgment by following `improve-and-ship.md` in the judgment-setup skill. Nobody is watching this run.
 ```
 
 A scheduled run needs what this one had: the Judgment MCP server, the `.env` file, and Docker if you run cases with Harbor. It also needs permission to push a branch and open a pull request. Where nobody can sign in through a browser, [connect the MCP server with an API key](https://docs.judgmentlabs.ai/documentation/start/connect-your-coding-agent#use-an-api-key-only-when-oauth-is-unavailable). Each run can spend up to the plan's budget in test runs, so tell the user before they schedule it.
@@ -164,10 +166,10 @@ On a run nobody is watching, never wait for an answer. Where a step says to ask 
 
 1. **Read the plan and the log.** Show the user the plan and ask whether it still holds. On a run nobody is watching, use it as it is. If a pull request from an earlier run is still open, say so in the report and stop.
 2. **Look for new failures.** Call `list_issues`, and find the Issues that aren't Closed or Archived and that `.judgment/climb.md` doesn't mention.
-   - If someone is there, offer those Issues as things to improve, with the cases you would add for each, as in [step 3 of Test and Eval](https://docs.judgmentlabs.ai/documentation/start/test-and-eval#3-propose-ten-test-cases).
+   - If someone is there, offer those Issues as things to improve, with the cases you would add for each, as in [step 3 of Test and Eval](test-and-eval.md#3-propose-ten-test-cases).
    - If nobody is watching, take only the Issues about behavior that a `Baseline` case already checks. List the others in your report for the user to decide.
    - If you took no Issue and the last measurement in `.judgment/climb.md` meets the target, report that and stop without running anything.
-3. **Add the cases.** Work on a new branch. For each Issue you took, add cases as [step 4 of Test and Eval](https://docs.judgmentlabs.ai/documentation/start/test-and-eval#4-build-the-suite) describes, and an environment if it needs a new situation. Add them to `Known failures` if that suite exists, so CI stays green until the fix merges, and otherwise to `Baseline`. Add one `Holdout` case for every two. Publish, and note each new case in `.judgment/climb.md` with its Issue.
+3. **Add the cases.** Work on a new branch. For each Issue you took, add cases as [step 4 of Test and Eval](test-and-eval.md#4-build-the-suite) describes, and an environment if it needs a new situation. Add them to `Known failures` if that suite exists, so CI stays green until the fix merges, and otherwise to `Baseline`. Add one `Holdout` case for every two. Publish, and note each new case in `.judgment/climb.md` with its Issue.
 4. **Measure and climb.** Measure both suites as in [step 1](#1-agree-the-plan-and-measure-the-baseline), then climb as in [Climb](#climb), from its step 2 to its step 4. If `Known failures` exists, run it with `--suite "Known failures"` in each measurement and count its cases with `Baseline`'s. If someone is there, show them the new measurement and the cases you added before you change anything.
 5. **Move what now passes.** Move each `Known failures` case that passed in every run of the final measurement to `Baseline`, and publish both.
 6. **Hand it over.** On a run nobody is watching, push the branch and open a draft pull request. Its description is the report from [step 4](#4-check-the-holdout-and-report), followed by each case you added as one line: the request, the test environment, the expected outcome and the Issue. Never merge it, and never change the plan, a judge or an existing case.
