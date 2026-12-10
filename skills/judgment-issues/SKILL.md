@@ -19,9 +19,9 @@ Propose in one line: "Want me to check Judgment for open Issues and recent judge
 
 - Read the Issue with `get_issue`, and at least two cited traces, before you propose a fix. Do this for a **Fix with** handoff too.
 - Use `sql_query` when you need a count. Call `discover_schema` first.
-- Propose a case that reproduces the Issue and fails before the fix. On a yes, call `get_skill` with `build-test-suite`.
+- Propose a case that reproduces the Issue and fails before the fix. On a yes, load the `build-test-suite` skill.
 - Propose the smallest code change on the failing path. Ask before you change Issue status.
-- Call `get_skill` with `production-issues` to run Issue detection or manage saved Issues.
+- Load the `production-issues` skill to run Issue detection or manage saved Issues.
 
 ## Docs
 

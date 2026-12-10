@@ -6,8 +6,7 @@ and Codex. One repo installs:
 1. **The Judgment MCP server** at <https://mcp.judgmentlabs.ai>: read Issues,
    traces, judges, labels, datasets, and test runs from your editor. Trace
    queries go through `discover_schema` and `sql_query`. The same server can
-   read current docs with `search_docs` and `read_doc_page`, and server
-   procedures with `get_skill`.
+   read current docs with `search_docs` and `read_doc_page`.
 2. **Skills** under `skills/`. They come up while you develop an agent, propose
    a Judgment step in one line, and act only when you say yes:
 
@@ -18,6 +17,39 @@ and Codex. One repo installs:
    | `judgment-mcp` | Query traces and other live project data from the editor. |
    | `judgment-issues` | Check open Issues before agent work, and work an Issue or a Fix with handoff. |
    | `judgment-judges-and-tests` | Cover an agent change with cases and test environments, create judges, and run test suites. |
+   | `build-test-suite` | Write test cases, checks and test environments. |
+   | `run-evaluations` | Start a test run, and set up or check online judges. |
+   | `configure-judge` | Write a rubric, and create, tune or deploy a judge. |
+   | `align-judge` | Align a judge with what you mean, from your answers and labels. |
+   | `production-issues` | Inspect, rank, fix and manage saved Issues. |
+
+   The skills carry their full instructions in this repo. They don't fetch
+   instructions from a server.
+
+## What the plugin does
+
+- **Connects to Judgment.** It adds one remote MCP server,
+  <https://mcp.judgmentlabs.ai>. You sign in with OAuth in the browser, and the
+  tools act with your role in the organization you choose.
+- **Reads your Judgment data.** Tools read traces, judge labels, Issues,
+  datasets, dashboards, test suites and their runs, and your organization's
+  billing usage and invoices.
+- **Changes your Judgment data, when you ask.** Tools can create and update
+  projects, judges, datasets, test suites, test environments, dashboards, saved
+  views, scheduled tasks, mappers, Issues and memory files, and can delete
+  judges, datasets, test suites, saved views, mappers and memory files. They
+  can also tag traces, record your reviews and labels, set alerts and display
+  rules, and mute a health check. Two tools reserve an API key (ingest or
+  personal) and return a one-time code, not the key.
+- **Spends Judgment Units, when you ask.** Test runs, backfills and judges on
+  live traffic are billed. The skills tell you before starting one.
+- **Runs `judgeval` in your repo.** The setup and test skills run the `judgeval`
+  CLI (`npx judgeval` in TypeScript), edit your agent's code to add tracing, and
+  write `.judgment/` and `.env`. They ask before starting, and the improvement
+  loop can work on a branch and open a draft pull request for you to review.
+
+The plugin has no hooks and runs no program of its own.
+`scripts/sync-procedures.sh` is a maintainer tool that no skill runs.
 
 Full tool list: [MCP tools](https://docs.judgmentlabs.ai/documentation/reference/mcp-tools).
 Connect and auth: [Connect your coding agent](https://docs.judgmentlabs.ai/documentation/start/connect-your-coding-agent).

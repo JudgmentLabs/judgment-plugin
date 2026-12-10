@@ -13,13 +13,13 @@ A Judgment test suite is the agent's test file: each case is an input plus check
 2. Propose the case in one line, and act only on a yes:
    - For a bug, a case that reproduces it. It must fail before the fix.
    - For a new tool, a test environment that mocks it, and a case for its failure path.
-3. On a yes, call `get_skill` with `build-test-suite` and follow it.
-4. To measure, say that runs spend Judgment Units, then call `get_skill` with `run-evaluations`. Run with `--candidate before` and `--candidate after`, then compare them with `compare_test_suite_run_to_baseline`.
+3. On a yes, load the `build-test-suite` skill and follow it.
+4. To measure, say that runs spend Judgment Units, then load the `run-evaluations` skill. Run with `--candidate before` and `--candidate after`, then compare them with `compare_test_suite_run_to_baseline`.
 
 ## Judges
 
 - A label is an index on traces. Ask one question per judge, write the rubric, and define at least two named choices.
-- Call `get_skill` with `configure-judge` to create or tune a judge, and `align-judge` to align one.
+- Load the `configure-judge` skill to create or tune a judge, and the `align-judge` skill to align one.
 - Turn on **Online monitoring**, then select **Publish to production**, when the judge should label live traffic.
 - Keep credentials out of chat.
 

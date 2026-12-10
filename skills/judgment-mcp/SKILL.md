@@ -8,7 +8,7 @@ description: Use when you need live data on how an AI agent behaves - what fails
 - Use Judgment MCP for live Issues, traces, labels, and test runs. Find the project in `.judgment/judgment.json`, or with `list_projects`.
 - Call `discover_schema` before `sql_query`. Query traces and judge labels with SQL.
 - Compare a run with an earlier one with `compare_test_suite_run_to_baseline`, which lists the cases that changed.
-- Use `search_docs` and `read_doc_page` for product and SDK how-to, and `get_skill` for a procedure the server ships.
+- Use `search_docs` and `read_doc_page` to look up product and SDK details. The procedures are this plugin's other skills.
 - Sign in with OAuth. Keep credentials out of chat.
 
 ## Docs
