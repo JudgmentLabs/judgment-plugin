@@ -83,7 +83,7 @@ The ingest key gets its own name so it never collides with a personal API key in
 
 An earlier session may have added part of the tracing. Check what's already there, keep it, and finish only what's missing.
 
-1. Read `set-up-tracing.md` in this folder.judgmentlabs.ai/documentation/tracing/set-up-tracing.md`.
+1. Read `set-up-tracing.md` in this folder.
 2. Find the agent's entry points and its model and tool calls. Install the judgeval SDK for the repo's language.
 3. Initialize the tracer once, with the project name from step 2, and load credentials from `.env`. Pass it to `Tracer.init` as the API key: `api_key=os.environ.get("JUDGMENT_INGEST_KEY")` in Python, `apiKey: process.env.JUDGMENT_INGEST_KEY` in TypeScript. Where `JUDGMENT_INGEST_KEY` isn't set, the SDK falls back to `JUDGMENT_API_KEY`.
 4. Trace the agent's model, tool and agent calls as the tracing page describes. Keep the changes small and leave product behavior as it is.

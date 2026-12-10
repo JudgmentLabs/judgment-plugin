@@ -328,6 +328,6 @@ A coding agent can read the same health results with `get_trace_health`, `get_tr
 
 ## Next step
 
-[Add context](https://docs.judgmentlabs.ai/documentation/tracing/add-context) once the trace structure is healthy. [Tracing patterns](https://docs.judgmentlabs.ai/documentation/tracing/tracing-patterns) covers streaming, queues, serverless, and distributed services. The [Tracer SDK Reference](/sdk-reference) contains the complete Python and TypeScript APIs.
+[Add context](https://docs.judgmentlabs.ai/documentation/tracing/add-context) once the trace structure is healthy. [Tracing patterns](https://docs.judgmentlabs.ai/documentation/tracing/tracing-patterns) covers streaming, queues, serverless, and distributed services. The [Tracer SDK Reference](https://docs.judgmentlabs.ai/sdk-reference) contains the complete Python and TypeScript APIs.
 
 With traces arriving, [set up tests in your repo](set-up-tests-in-your-repo.md) to run your agent against test suites before each change ships.

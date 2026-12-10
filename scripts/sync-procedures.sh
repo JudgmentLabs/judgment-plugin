@@ -39,7 +39,7 @@ bundle_references() {
     -e 's/load `\([a-z-]*\)` with `get_skill`/load the `\1` skill/g'
     -e 's/with `get_skill \([a-z-]*\)`/with the `\1` skill/g'
     -e 's/ skill with the Judgment MCP tool `get_skill`/ skill/g'
-    -e 's#Call `read_doc_page` for `/documentation/tracing/set-up-tracing`[^.]*\.#Read `set-up-tracing.md` in this folder.#'
+    -e 's#Call `read_doc_page` for `/documentation/tracing/set-up-tracing`.*#Read `set-up-tracing.md` in this folder.#'
     -e "s#\"Fail a CI job on a failed case\" in \`$docs/tests/run-a-test-suite.md\`#step 7 of \`$docs/tests/set-up-tests-in-your-repo.md\`#"
     -e 's#\[Set up Issue detection\](/documentation/issues/set-up-detection)#The `production-issues` skill#'
     -e 's#\[Put a judge on live traffic\](/documentation/judges/run-on-live-traffic)#the `run-evaluations` skill#'
@@ -53,7 +53,7 @@ bundle_references() {
       -e "s#](/documentation/$page\([)\#]\)#]($setup_folder$name\1#g"
     )
   done
-  sed "${rules[@]}" -e "s#](/documentation/#]($docs/#g"
+  sed "${rules[@]}" -e "s#](/#](${docs%/documentation}/#g"
 }
 
 for name in build-test-suite production-issues run-evaluations align-judge; do
@@ -93,7 +93,7 @@ for page in "${setup_pages[@]}"; do
 done
 
 # A source that changed its wording would slip past the rules above.
-if grep -rnE 'get_skill|docs\.judgmentlabs\.ai/[a-z/-]*\.md' skills; then
+if grep -rnE 'get_skill|judgmentlabs\.ai/[^[:space:]`"]*\.md' skills; then
   echo "sync-procedures: the lines above still fetch instructions from a server" >&2
   exit 1
 fi
